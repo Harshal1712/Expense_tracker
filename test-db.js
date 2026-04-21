@@ -1,12 +1,13 @@
 import 'dotenv/config'
-import { prisma } from './lib/prisma'
+import { prisma } from './lib/prisma.ts'
 
 async function testConnection() {
   try {
     await prisma.$connect()
     console.log('Database connected successfully!')
-    const result = await prisma.$queryRaw`SELECT 1`
-    console.log('Query result:', result)
+    // Try a simple query
+    const users = await prisma.user.findMany()
+    console.log('Users:', users)
     await prisma.$disconnect()
   } catch (error) {
     console.error('Database connection failed:', error)

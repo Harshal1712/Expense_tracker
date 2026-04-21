@@ -108,7 +108,7 @@ export default function DashboardPage() {
             <div>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Balance</p>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${balance.toFixed(2)}
+                ₹{balance.toFixed(2)}
               </h3>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function DashboardPage() {
             <div>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Income</p>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${totalIncome.toFixed(2)}
+                ₹{totalIncome.toFixed(2)}
               </h3>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function DashboardPage() {
             <div>
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Expenses</p>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                ${totalExpense.toFixed(2)}
+                ₹{totalExpense.toFixed(2)}
               </h3>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function DashboardPage() {
                     axisLine={false} 
                     tickLine={false} 
                     tick={{ fill: '#6B7280', fontSize: 12 }} 
-                    tickFormatter={(value) => `$${value}`}
+                    tickFormatter={(value) => `₹${value}`}
                   />
                   <Tooltip 
                     cursor={{ fill: 'transparent' }}
@@ -201,7 +201,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className={`font-semibold ${t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-                  {t.type === 'income' ? '+' : '-'}${t.amount.toFixed(2)}
+                  {t.type === 'income' ? '+' : '-'}₹{t.amount.toFixed(2)}
                 </div>
               </div>
             ))}
